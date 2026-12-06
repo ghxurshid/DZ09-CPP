@@ -1,0 +1,804 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes" ?>
+<EmBitz_project_file>
+	<EmBitzVersion release="2.30" revision="0" />
+	<FileVersion major="2" minor="0" />
+	<Project>
+		<Option title="DZ09" />
+		<Option pch_mode="2" />
+		<Option compiler="armgcc_eb" />
+		<Build>
+			<Target title="SYSTEM">
+				<Option output="bin\Release\DZ09.elf" />
+				<Option object_output="obj\System\" />
+				<Option type="0" />
+				<Option compiler="armgcc_eb" />
+				<Option projectCompilerOptionsRelation="1" />
+				<Device>
+					<Add option="$device=arm9e" />
+					<Add option="$arch=armv5te" />
+					<Add option="$lscript=MT6261A.ld" />
+					<Add option="$heap=0x0000" />
+				</Device>
+				<Compiler>
+					<Add option="-mthumb-interwork" />
+					<Add option="-fno-exceptions" />
+					<Add option="-fno-rtti" />
+					<Add option="-fdata-sections" />
+					<Add option="-ffunction-sections" />
+					<Add option="-O0" />
+					<Add option="-g2" />
+					<Add option="-save-temps=obj" />
+					<Add option="-fno-use-cxa-atexit" />
+					<Add option="-fno-threadsafe-statics" />
+					<Add symbol="TARGET_$(TARGET_NAME)" />
+				</Compiler>
+				<Linker>
+					<Add option="-Wl,--gc-sections" />
+				</Linker>
+				<ExtraCommands>
+					<Add after="arm-none-eabi-objcopy -S -O binary $(TARGET_OUTPUT_FILE) $(TARGET_OUTPUT_DIR)$(TARGET_OUTPUT_BASENAME).bin" />
+					<Add after="tools\mtk_sign $(TARGET_OUTPUT_DIR)$(TARGET_OUTPUT_BASENAME).bin" />
+					<Mode before="0" />
+					<Mode after="1" />
+				</ExtraCommands>
+			</Target>
+			<Target title="BOOTLOADER">
+				<Option output="bin\Release\DZ09_boot.elf" />
+				<Option object_output="obj\Boot\" />
+				<Option type="0" />
+				<Option compiler="armgcc_eb" />
+				<Option projectCompilerOptionsRelation="1" />
+				<Device>
+					<Add option="$device=arm9e" />
+					<Add option="$arch=armv5te" />
+					<Add option="$lscript=MT6261A_boot.ld" />
+					<Add option="$heap=0x0000" />
+				</Device>
+				<Compiler>
+					<Add option="-mthumb-interwork" />
+					<Add option="-fdata-sections" />
+					<Add option="-ffunction-sections" />
+					<Add option="-fno-exceptions" />
+					<Add option="-fno-rtti" />
+					<Add option="-fno-use-cxa-atexit" />
+					<Add option="-fno-threadsafe-statics" />
+					<Add option="-Os" />
+					<Add option="-g2" />
+					<Add option="-save-temps=obj" />
+					<Add symbol="TARGET_$(TARGET_NAME)" />
+				</Compiler>
+				<Linker>
+					<Add option="-Wl,--gc-sections" />
+				</Linker>
+				<ExtraCommands>
+					<Add after="arm-none-eabi-objcopy -S -O binary $(TARGET_OUTPUT_FILE) $(TARGET_OUTPUT_DIR)$(TARGET_OUTPUT_BASENAME).bin" />
+					<Add after="tools\mtk_sign $(TARGET_OUTPUT_DIR)$(TARGET_OUTPUT_BASENAME).bin" />
+					<Mode before="0" />
+					<Mode after="1" />
+				</ExtraCommands>
+			</Target>
+		</Build>
+		<Device>
+			<Add option="$device=arm9e" />
+			<Add option="$arch=armv5te" />
+			<Add option="$lscript=MT6261A.ld" />
+			<Add option="$heap=0x0000" />
+		</Device>
+		<Compiler>
+			<Add symbol="$(TARGET_NAME)" />
+			<Add directory=".\Inc" />
+		</Compiler>
+		<Linker>
+			<Add option="-eb_lib=n" />
+			<Add option="-Wl,--gc-sections" />
+		</Linker>
+		<Unit filename="Source\Application\appconfig.h">
+			<Option target="SYSTEM" />
+		</Unit>
+		<Unit filename="Source\Application\appinit.cpp">
+			<Option compilerVar="CPP" />
+			<Option target="SYSTEM" />
+		</Unit>
+		<Unit filename="Source\Application\appinit.h">
+			<Option target="SYSTEM" />
+		</Unit>
+		<Unit filename="Source\Application\settings.cpp">
+			<Option compilerVar="CPP" />
+			<Option target="SYSTEM" />
+		</Unit>
+		<Unit filename="Source\Application\settings.h">
+			<Option target="SYSTEM" />
+		</Unit>
+		<Unit filename="Source\Application\UI\iscreen.h">
+			<Option target="SYSTEM" />
+		</Unit>
+		<Unit filename="Source\Application\UI\scrolllist.cpp">
+			<Option compilerVar="CPP" />
+			<Option target="SYSTEM" />
+		</Unit>
+		<Unit filename="Source\Application\UI\scrolllist.h">
+			<Option target="SYSTEM" />
+		</Unit>
+		<Unit filename="Source\Application\UI\gestures.cpp">
+			<Option compilerVar="CPP" />
+			<Option target="SYSTEM" />
+		</Unit>
+		<Unit filename="Source\Application\UI\gestures.h">
+			<Option target="SYSTEM" />
+		</Unit>
+		<Unit filename="Source\Application\UI\toast.cpp">
+			<Option compilerVar="CPP" />
+			<Option target="SYSTEM" />
+		</Unit>
+		<Unit filename="Source\Application\UI\toast.h">
+			<Option target="SYSTEM" />
+		</Unit>
+		<Unit filename="Source\Application\UI\modal.cpp">
+			<Option compilerVar="CPP" />
+			<Option target="SYSTEM" />
+		</Unit>
+		<Unit filename="Source\Application\UI\modal.h">
+			<Option target="SYSTEM" />
+		</Unit>
+		<Unit filename="Source\Application\UI\statusbar.cpp">
+			<Option compilerVar="CPP" />
+			<Option target="SYSTEM" />
+		</Unit>
+		<Unit filename="Source\Application\UI\statusbar.h">
+			<Option target="SYSTEM" />
+		</Unit>
+		<Unit filename="Source\Application\UI\watchface.cpp">
+			<Option compilerVar="CPP" />
+			<Option target="SYSTEM" />
+		</Unit>
+		<Unit filename="Source\Application\UI\watchface.h">
+			<Option target="SYSTEM" />
+		</Unit>
+		<Unit filename="Source\Application\UI\uikit.cpp">
+			<Option compilerVar="CPP" />
+			<Option target="SYSTEM" />
+		</Unit>
+		<Unit filename="Source\Application\UI\uikit.h">
+			<Option target="SYSTEM" />
+		</Unit>
+		<Unit filename="Source\Application\UI\navigator.cpp">
+			<Option compilerVar="CPP" />
+			<Option target="SYSTEM" />
+		</Unit>
+		<Unit filename="Source\Application\UI\navigator.h">
+			<Option target="SYSTEM" />
+		</Unit>
+		<Unit filename="Source\Application\UI\carremote.cpp">
+			<Option compilerVar="CPP" />
+			<Option target="SYSTEM" />
+		</Unit>
+		<Unit filename="Source\Application\UI\carremote.h">
+			<Option target="SYSTEM" />
+		</Unit>
+		<Unit filename="Source\Application\UI\mainmenu.cpp">
+			<Option compilerVar="CPP" />
+			<Option target="SYSTEM" />
+		</Unit>
+		<Unit filename="Source\Application\UI\mainmenu.h">
+			<Option target="SYSTEM" />
+		</Unit>
+		<Unit filename="Source\Application\UI\settingsmenu.cpp">
+			<Option compilerVar="CPP" />
+			<Option target="SYSTEM" />
+		</Unit>
+		<Unit filename="Source\Application\UI\settingsmenu.h">
+			<Option target="SYSTEM" />
+		</Unit>
+		<Unit filename="Source\Application\UI\systemsettings.cpp">
+			<Option compilerVar="CPP" />
+			<Option target="SYSTEM" />
+		</Unit>
+		<Unit filename="Source\Application\UI\systemsettings.h">
+			<Option target="SYSTEM" />
+		</Unit>
+		<Unit filename="Source\Application\UI\hardwaresettings.cpp">
+			<Option compilerVar="CPP" />
+			<Option target="SYSTEM" />
+		</Unit>
+		<Unit filename="Source\Application\UI\hardwaresettings.h">
+			<Option target="SYSTEM" />
+		</Unit>
+		<Unit filename="Source\Application\UI\themescreen.cpp">
+			<Option compilerVar="CPP" />
+			<Option target="SYSTEM" />
+		</Unit>
+		<Unit filename="Source\Application\UI\themescreen.h">
+			<Option target="SYSTEM" />
+		</Unit>
+		<Unit filename="Source\Application\UI\gallery.cpp">
+			<Option compilerVar="CPP" />
+			<Option target="SYSTEM" />
+		</Unit>
+		<Unit filename="Source\Application\UI\gallery.h">
+			<Option target="SYSTEM" />
+		</Unit>
+		<Unit filename="Source\Application\Remote\remotehub.cpp">
+			<Option compilerVar="CPP" />
+			<Option target="SYSTEM" />
+		</Unit>
+		<Unit filename="Source\Application\Remote\remotehub.h">
+			<Option target="SYSTEM" />
+		</Unit>
+		<Unit filename="Source\Application\UI\remoteui.cpp">
+			<Option compilerVar="CPP" />
+			<Option target="SYSTEM" />
+		</Unit>
+		<Unit filename="Source\Application\UI\remoteui.h">
+			<Option target="SYSTEM" />
+		</Unit>
+		<Unit filename="Source\Application\UI\remotehome.cpp">
+			<Option compilerVar="CPP" />
+			<Option target="SYSTEM" />
+		</Unit>
+		<Unit filename="Source\Application\UI\remotehome.h">
+			<Option target="SYSTEM" />
+		</Unit>
+		<Unit filename="Source\Application\UI\deviceview.cpp">
+			<Option compilerVar="CPP" />
+			<Option target="SYSTEM" />
+		</Unit>
+		<Unit filename="Source\Application\UI\deviceview.h">
+			<Option target="SYSTEM" />
+		</Unit>
+		<Unit filename="Source\Application\UI\activitylog.cpp">
+			<Option compilerVar="CPP" />
+			<Option target="SYSTEM" />
+		</Unit>
+		<Unit filename="Source\Application\UI\activitylog.h">
+			<Option target="SYSTEM" />
+		</Unit>
+		<Unit filename="Source\Application\UI\aboutscreen.cpp">
+			<Option compilerVar="CPP" />
+			<Option target="SYSTEM" />
+		</Unit>
+		<Unit filename="Source\Application\UI\aboutscreen.h">
+			<Option target="SYSTEM" />
+		</Unit>
+		<Unit filename="Source\Application\Drivers\appdrivers.h">
+			<Option target="SYSTEM" />
+		</Unit>
+		<Unit filename="Source\Application\Drivers\backlight.cpp">
+			<Option compilerVar="CPP" />
+			<Option target="SYSTEM" />
+		</Unit>
+		<Unit filename="Source\Application\Drivers\backlight.h">
+			<Option target="SYSTEM" />
+		</Unit>
+		<Unit filename="Source\Application\Drivers\dflib.cpp">
+			<Option compilerVar="CPP" />
+			<Option target="SYSTEM" />
+		</Unit>
+		<Unit filename="Source\Application\Drivers\dflib.h">
+			<Option target="SYSTEM" />
+		</Unit>
+		<Unit filename="Source\Application\Drivers\ft6236.cpp">
+			<Option compilerVar="CPP" />
+			<Option target="SYSTEM" />
+		</Unit>
+		<Unit filename="Source\Application\Drivers\ft6236.h">
+			<Option target="SYSTEM" />
+		</Unit>
+		<Unit filename="Source\Application\Drivers\ili9341.cpp">
+			<Option compilerVar="CPP" />
+			<Option target="SYSTEM" />
+		</Unit>
+		<Unit filename="Source\Application\Drivers\ili9341.h">
+			<Option target="SYSTEM" />
+		</Unit>
+		<Unit filename="Source\Application\Drivers\sdcard.cpp">
+			<Option compilerVar="CPP" />
+			<Option target="SYSTEM" />
+		</Unit>
+		<Unit filename="Source\Application\Drivers\sdcard.h">
+			<Option target="SYSTEM" />
+		</Unit>
+		<Unit filename="Source\Application\Drivers\usbdevice_cdc.cpp">
+			<Option compilerVar="CPP" />
+			<Option target="SYSTEM" />
+		</Unit>
+		<Unit filename="Source\Application\Drivers\usbdevice_cdc.h">
+			<Option target="SYSTEM" />
+		</Unit>
+		<Unit filename="Source\Application\Drivers\vibrator.cpp">
+			<Option compilerVar="CPP" />
+			<Option target="SYSTEM" />
+		</Unit>
+		<Unit filename="Source\Application\Drivers\vibrator.h">
+			<Option target="SYSTEM" />
+		</Unit>
+		<Unit filename="Source\Bootloader\DZ09_boot.cpp">
+			<Option compilerVar="CPP" />
+			<Option target="BOOTLOADER" />
+		</Unit>
+		<Unit filename="Source\Bootloader\DZ09_boot.h">
+			<Option target="BOOTLOADER" />
+		</Unit>
+		<Unit filename="Source\Bootloader\sha-1.cpp">
+			<Option compilerVar="CPP" />
+			<Option target="BOOTLOADER" />
+		</Unit>
+		<Unit filename="Source\Bootloader\sha-1.h">
+			<Option target="BOOTLOADER" />
+		</Unit>
+		<Unit filename="Source\GUI\bfcfont.h">
+			<Option target="SYSTEM" />
+		</Unit>
+		<Unit filename="Source\GUI\gdi.cpp">
+			<Option compilerVar="CPP" />
+			<Option target="SYSTEM" />
+		</Unit>
+		<Unit filename="Source\GUI\gdi.h">
+			<Option target="SYSTEM" />
+		</Unit>
+		<Unit filename="Source\GUI\gdifont.cpp">
+			<Option compilerVar="CPP" />
+			<Option target="SYSTEM" />
+		</Unit>
+		<Unit filename="Source\GUI\gdifont.h">
+			<Option target="SYSTEM" />
+		</Unit>
+		<Unit filename="Source\GUI\fontmgr.cpp">
+			<Option compilerVar="CPP" />
+			<Option target="SYSTEM" />
+		</Unit>
+		<Unit filename="Source\GUI\fontmgr.h">
+			<Option target="SYSTEM" />
+		</Unit>
+		<Unit filename="Source\GUI\anim.cpp">
+			<Option compilerVar="CPP" />
+			<Option target="SYSTEM" />
+		</Unit>
+		<Unit filename="Source\GUI\anim.h">
+			<Option target="SYSTEM" />
+		</Unit>
+		<Unit filename="Source\GUI\imageload.cpp">
+			<Option compilerVar="CPP" />
+			<Option target="SYSTEM" />
+		</Unit>
+		<Unit filename="Source\GUI\imageload.h">
+			<Option target="SYSTEM" />
+		</Unit>
+		<Unit filename="Source\GUI\theme.cpp">
+			<Option compilerVar="CPP" />
+			<Option target="SYSTEM" />
+		</Unit>
+		<Unit filename="Source\GUI\theme.h">
+			<Option target="SYSTEM" />
+		</Unit>
+		<Unit filename="Source\GUI\Quick\qtypes.h">
+			<Option target="SYSTEM" />
+		</Unit>
+		<Unit filename="Source\GUI\Quick\qmath.cpp">
+			<Option compilerVar="CPP" />
+			<Option target="SYSTEM" />
+		</Unit>
+		<Unit filename="Source\GUI\Quick\qpainter.h">
+			<Option target="SYSTEM" />
+		</Unit>
+		<Unit filename="Source\GUI\Quick\qpainter.cpp">
+			<Option compilerVar="CPP" />
+			<Option target="SYSTEM" />
+		</Unit>
+		<Unit filename="Source\GUI\Quick\qicons.cpp">
+			<Option compilerVar="CPP" />
+			<Option target="SYSTEM" />
+		</Unit>
+		<Unit filename="Source\GUI\Quick\qitem.h">
+			<Option target="SYSTEM" />
+		</Unit>
+		<Unit filename="Source\GUI\Quick\qitem.cpp">
+			<Option compilerVar="CPP" />
+			<Option target="SYSTEM" />
+		</Unit>
+		<Unit filename="Source\GUI\Quick\qanim.h">
+			<Option target="SYSTEM" />
+		</Unit>
+		<Unit filename="Source\GUI\Quick\qanim.cpp">
+			<Option compilerVar="CPP" />
+			<Option target="SYSTEM" />
+		</Unit>
+		<Unit filename="Source\GUI\Quick\qcontrols.h">
+			<Option target="SYSTEM" />
+		</Unit>
+		<Unit filename="Source\GUI\Quick\qcontrols.cpp">
+			<Option compilerVar="CPP" />
+			<Option target="SYSTEM" />
+		</Unit>
+		<Unit filename="Source\GUI\Quick\qviews.h">
+			<Option target="SYSTEM" />
+		</Unit>
+		<Unit filename="Source\GUI\Quick\qviews.cpp">
+			<Option compilerVar="CPP" />
+			<Option target="SYSTEM" />
+		</Unit>
+		<Unit filename="Source\GUI\Quick\qtransition.h">
+			<Option target="SYSTEM" />
+		</Unit>
+		<Unit filename="Source\GUI\Quick\qtransition.cpp">
+			<Option compilerVar="CPP" />
+			<Option target="SYSTEM" />
+		</Unit>
+		<Unit filename="Source\GUI\Quick\quick.h">
+			<Option target="SYSTEM" />
+		</Unit>
+		<Unit filename="Source\GUI\gditypes.h" />
+		<Unit filename="Source\GUI\gdiutils.cpp">
+			<Option compilerVar="CPP" />
+			<Option target="SYSTEM" />
+		</Unit>
+		<Unit filename="Source\GUI\gdiutils.h">
+			<Option target="SYSTEM" />
+		</Unit>
+		<Unit filename="Source\GUI\gui.cpp">
+			<Option compilerVar="CPP" />
+			<Option target="SYSTEM" />
+		</Unit>
+		<Unit filename="Source\GUI\gui.h">
+			<Option target="SYSTEM" />
+		</Unit>
+		<Unit filename="Source\GUI\guibutton.cpp">
+			<Option compilerVar="CPP" />
+			<Option target="SYSTEM" />
+		</Unit>
+		<Unit filename="Source\GUI\guibutton.h">
+			<Option target="SYSTEM" />
+		</Unit>
+		<Unit filename="Source\GUI\guilabel.cpp">
+			<Option compilerVar="CPP" />
+			<Option target="SYSTEM" />
+		</Unit>
+		<Unit filename="Source\GUI\guilabel.h">
+			<Option target="SYSTEM" />
+		</Unit>
+		<Unit filename="Source\GUI\guilib.h">
+			<Option target="SYSTEM" />
+		</Unit>
+		<Unit filename="Source\GUI\guiobject.cpp">
+			<Option compilerVar="CPP" />
+			<Option target="SYSTEM" />
+		</Unit>
+		<Unit filename="Source\GUI\guiobject.h">
+			<Option target="SYSTEM" />
+		</Unit>
+		<Unit filename="Source\GUI\guiwin.cpp">
+			<Option compilerVar="CPP" />
+			<Option target="SYSTEM" />
+		</Unit>
+		<Unit filename="Source\GUI\guiwin.h">
+			<Option target="SYSTEM" />
+		</Unit>
+		<Unit filename="Source\GUI\Resource\fontlib.a">
+			<Option target="SYSTEM" />
+		</Unit>
+		<Unit filename="Source\GUI\Resource\fontlib.h">
+			<Option target="SYSTEM" />
+		</Unit>
+		<Unit filename="Source\Lib\appheader.cpp">
+			<Option compilerVar="CPP" />
+			<Option target="SYSTEM" />
+		</Unit>
+		<Unit filename="Source\Lib\bootheader.cpp">
+			<Option compilerVar="CPP" />
+			<Option target="BOOTLOADER" />
+		</Unit>
+		<Unit filename="Source\Lib\FatFs\diskio_sd.cpp">
+			<Option compilerVar="CPP" />
+			<Option target="SYSTEM" />
+		</Unit>
+		<Unit filename="Source\Lib\FatFs\diskio_sd.h">
+			<Option target="SYSTEM" />
+		</Unit>
+		<Unit filename="Source\Lib\MT6261\Drivers\adienvic.h">
+			<Option target="SYSTEM" />
+		</Unit>
+		<Unit filename="Source\Lib\MT6261\Drivers\afe.cpp">
+			<Option compilerVar="CPP" />
+			<Option target="SYSTEM" />
+		</Unit>
+		<Unit filename="Source\Lib\MT6261\Drivers\afe.h">
+			<Option target="SYSTEM" />
+		</Unit>
+		<Unit filename="Source\Lib\MT6261\Drivers\auxadc.cpp">
+			<Option compilerVar="CPP" />
+			<Option target="SYSTEM" />
+		</Unit>
+		<Unit filename="Source\Lib\MT6261\Drivers\auxadc.h">
+			<Option target="SYSTEM" />
+		</Unit>
+		<Unit filename="Source\Lib\MT6261\Drivers\che.h">
+			<Option target="SYSTEM" />
+		</Unit>
+		<Unit filename="Source\Lib\MT6261\Drivers\dpram.h">
+			<Option target="SYSTEM" />
+		</Unit>
+		<Unit filename="Source\Lib\MT6261\Drivers\emi.cpp">
+			<Option compilerVar="CPP" />
+		</Unit>
+		<Unit filename="Source\Lib\MT6261\Drivers\emi.h" />
+		<Unit filename="Source\Lib\MT6261\Drivers\gpio.cpp">
+			<Option compilerVar="CPP" />
+		</Unit>
+		<Unit filename="Source\Lib\MT6261\Drivers\gpio.h" />
+		<Unit filename="Source\Lib\MT6261\Drivers\gpt.cpp">
+			<Option compilerVar="CPP" />
+			<Option target="SYSTEM" />
+		</Unit>
+		<Unit filename="Source\Lib\MT6261\Drivers\gpt.h">
+			<Option target="SYSTEM" />
+		</Unit>
+		<Unit filename="Source\Lib\MT6261\Drivers\kp.h">
+			<Option target="SYSTEM" />
+		</Unit>
+		<Unit filename="Source\Lib\MT6261\Drivers\lcdif.cpp">
+			<Option compilerVar="CPP" />
+			<Option target="SYSTEM" />
+		</Unit>
+		<Unit filename="Source\Lib\MT6261\Drivers\lcdif.h">
+			<Option target="SYSTEM" />
+		</Unit>
+		<Unit filename="Source\Lib\MT6261\Drivers\msdc.cpp">
+			<Option compilerVar="CPP" />
+			<Option target="SYSTEM" />
+		</Unit>
+		<Unit filename="Source\Lib\MT6261\Drivers\msdc.h">
+			<Option target="SYSTEM" />
+		</Unit>
+		<Unit filename="Source\Lib\MT6261\Drivers\nvic.cpp">
+			<Option compilerVar="CPP" />
+			<Option target="SYSTEM" />
+		</Unit>
+		<Unit filename="Source\Lib\MT6261\Drivers\nvic.h">
+			<Option target="SYSTEM" />
+		</Unit>
+		<Unit filename="Source\Lib\MT6261\Drivers\pctl.cpp">
+			<Option compilerVar="CPP" />
+		</Unit>
+		<Unit filename="Source\Lib\MT6261\Drivers\pctl.h" />
+		<Unit filename="Source\Lib\MT6261\Drivers\pll.cpp">
+			<Option compilerVar="CPP" />
+		</Unit>
+		<Unit filename="Source\Lib\MT6261\Drivers\pll.h" />
+		<Unit filename="Source\Lib\MT6261\Drivers\pmu.cpp">
+			<Option compilerVar="CPP" />
+			<Option target="SYSTEM" />
+		</Unit>
+		<Unit filename="Source\Lib\MT6261\Drivers\pmu.h">
+			<Option target="SYSTEM" />
+		</Unit>
+		<Unit filename="Source\Lib\MT6261\Drivers\pwm.cpp">
+			<Option compilerVar="CPP" />
+			<Option target="SYSTEM" />
+		</Unit>
+		<Unit filename="Source\Lib\MT6261\Drivers\pwm.h">
+			<Option target="SYSTEM" />
+		</Unit>
+		<Unit filename="Source\Lib\MT6261\Drivers\rgu.cpp">
+			<Option compilerVar="CPP" />
+		</Unit>
+		<Unit filename="Source\Lib\MT6261\Drivers\rgu.h" />
+		<Unit filename="Source\Lib\MT6261\Drivers\rtc.cpp">
+			<Option compilerVar="CPP" />
+			<Option target="SYSTEM" />
+		</Unit>
+		<Unit filename="Source\Lib\MT6261\Drivers\rtc.h">
+			<Option target="SYSTEM" />
+		</Unit>
+		<Unit filename="Source\Lib\MT6261\Drivers\sdcmd.h">
+			<Option target="SYSTEM" />
+		</Unit>
+		<Unit filename="Source\Lib\MT6261\Drivers\sfi.cpp">
+			<Option compilerVar="CPP" />
+			<Option target="SYSTEM" />
+		</Unit>
+		<Unit filename="Source\Lib\MT6261\Drivers\sfi.h">
+			<Option target="SYSTEM" />
+		</Unit>
+		<Unit filename="Source\Lib\MT6261\Drivers\spi.cpp">
+			<Option compilerVar="CPP" />
+			<Option target="SYSTEM" />
+		</Unit>
+		<Unit filename="Source\Lib\MT6261\Drivers\spi.h">
+			<Option target="SYSTEM" />
+		</Unit>
+		<Unit filename="Source\Lib\MT6261\Drivers\tcmcache.cpp">
+			<Option compilerVar="CPP" />
+		</Unit>
+		<Unit filename="Source\Lib\MT6261\Drivers\tcmcache.h" />
+		<Unit filename="Source\Lib\MT6261\Drivers\usart.cpp">
+			<Option compilerVar="CPP" />
+		</Unit>
+		<Unit filename="Source\Lib\MT6261\Drivers\usart.h" />
+		<Unit filename="Source\Lib\MT6261\Drivers\usb.cpp">
+			<Option compilerVar="CPP" />
+			<Option target="SYSTEM" />
+		</Unit>
+		<Unit filename="Source\Lib\MT6261\Drivers\usb.h">
+			<Option target="SYSTEM" />
+		</Unit>
+		<Unit filename="Source\Lib\MT6261\Drivers\ustimer.cpp">
+			<Option compilerVar="CPP" />
+		</Unit>
+		<Unit filename="Source\Lib\MT6261\Drivers\ustimer.h" />
+		<Unit filename="Source\Lib\MT6261\mt6261.h" />
+		<Unit filename="Source\Lib\mtktypes.h" />
+		<Unit filename="Source\Lib\USB\usb9.cpp">
+			<Option compilerVar="CPP" />
+			<Option target="SYSTEM" />
+		</Unit>
+		<Unit filename="Source\Lib\USB\usb9.h">
+			<Option target="SYSTEM" />
+		</Unit>
+		<Unit filename="Source\startup_MT6261x.S">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="Source\System\asmutils.s">
+			<Option compilerVar="ASM" />
+		</Unit>
+		<Unit filename="Source\System\crc.cpp">
+			<Option compilerVar="CPP" />
+			<Option target="SYSTEM" />
+		</Unit>
+		<Unit filename="Source\System\crc.h">
+			<Option target="SYSTEM" />
+		</Unit>
+		<Unit filename="Source\System\cxx_abi.cpp">
+			<Option compilerVar="CPP" />
+		</Unit>
+		<Unit filename="Source\System\debug.cpp">
+			<Option compilerVar="CPP" />
+		</Unit>
+		<Unit filename="Source\System\debug.h" />
+		<Unit filename="Source\System\dlist.cpp">
+			<Option compilerVar="CPP" />
+			<Option target="SYSTEM" />
+		</Unit>
+		<Unit filename="Source\System\dlist.h">
+			<Option target="SYSTEM" />
+		</Unit>
+		<Unit filename="Source\System\DZ09.cpp">
+			<Option compilerVar="CPP" />
+			<Option target="SYSTEM" />
+		</Unit>
+		<Unit filename="Source\System\evmngr.cpp">
+			<Option compilerVar="CPP" />
+			<Option target="SYSTEM" />
+		</Unit>
+		<Unit filename="Source\System\evmngr.h">
+			<Option target="SYSTEM" />
+		</Unit>
+		<Unit filename="Source\System\exchandlers.s">
+			<Option compilerVar="ASM" />
+			<Option target="SYSTEM" />
+		</Unit>
+		<Unit filename="Source\System\fscache.cpp">
+			<Option compilerVar="CPP" />
+			<Option target="SYSTEM" />
+		</Unit>
+		<Unit filename="Source\System\fscache.h">
+			<Option target="SYSTEM" />
+		</Unit>
+		<Unit filename="Source\System\init.cpp">
+			<Option compilerVar="CPP" />
+			<Option target="SYSTEM" />
+		</Unit>
+		<Unit filename="Source\System\init.h">
+			<Option target="SYSTEM" />
+		</Unit>
+		<Unit filename="Source\System\lrtimer.cpp">
+			<Option compilerVar="CPP" />
+			<Option target="SYSTEM" />
+		</Unit>
+		<Unit filename="Source\System\lrtimer.h">
+			<Option target="SYSTEM" />
+		</Unit>
+		<Unit filename="Source\System\memory.cpp">
+			<Option compilerVar="CPP" />
+			<Option target="SYSTEM" />
+		</Unit>
+		<Unit filename="Source\System\memory.h">
+			<Option target="SYSTEM" />
+		</Unit>
+		<Unit filename="Source\System\pmngr.cpp">
+			<Option compilerVar="CPP" />
+			<Option target="SYSTEM" />
+		</Unit>
+		<Unit filename="Source\System\pmngr.h">
+			<Option target="SYSTEM" />
+		</Unit>
+		<Unit filename="Source\System\pwrkey.cpp">
+			<Option compilerVar="CPP" />
+			<Option target="SYSTEM" />
+		</Unit>
+		<Unit filename="Source\System\pwrkey.h">
+			<Option target="SYSTEM" />
+		</Unit>
+		<Unit filename="Source\System\datetime.cpp">
+			<Option compilerVar="CPP" />
+			<Option target="SYSTEM" />
+		</Unit>
+		<Unit filename="Source\System\datetime.h">
+			<Option target="SYSTEM" />
+		</Unit>
+		<Unit filename="Source\System\utf8.cpp">
+			<Option compilerVar="CPP" />
+			<Option target="SYSTEM" />
+		</Unit>
+		<Unit filename="Source\System\utf8.h">
+			<Option target="SYSTEM" />
+		</Unit>
+		<Unit filename="Source\System\sleepmgr.cpp">
+			<Option compilerVar="CPP" />
+			<Option target="SYSTEM" />
+		</Unit>
+		<Unit filename="Source\System\sleepmgr.h">
+			<Option target="SYSTEM" />
+		</Unit>
+		<Unit filename="Source\System\resource.cpp">
+			<Option compilerVar="CPP" />
+			<Option target="SYSTEM" />
+		</Unit>
+		<Unit filename="Source\System\resource.h">
+			<Option target="SYSTEM" />
+		</Unit>
+		<Unit filename="Source\System\ringbuf.cpp">
+			<Option compilerVar="CPP" />
+			<Option target="SYSTEM" />
+		</Unit>
+		<Unit filename="Source\System\ringbuf.h">
+			<Option target="SYSTEM" />
+		</Unit>
+		<Unit filename="Source\System\sf.cpp">
+			<Option compilerVar="CPP" />
+			<Option target="SYSTEM" />
+		</Unit>
+		<Unit filename="Source\System\sf.h">
+			<Option target="SYSTEM" />
+		</Unit>
+		<Unit filename="Source\System\sw_i2c.h">
+			<Option target="SYSTEM" />
+		</Unit>
+		<Unit filename="Source\System\systemlib.h">
+			<Option target="SYSTEM" />
+		</Unit>
+		<Unit filename="Source\System\tlsf.cpp">
+			<Option compilerVar="CPP" />
+			<Option target="SYSTEM" />
+		</Unit>
+		<Unit filename="Source\System\tlsf.h">
+			<Option target="SYSTEM" />
+		</Unit>
+		<Unit filename="Source\System\utils.cpp">
+			<Option compilerVar="CPP" />
+		</Unit>
+		<Unit filename="Source\System\utils.h" />
+		<Unit filename="Source\patterns.hpp" />
+		<Unit filename="Source\systemconfig.h" />
+		<Unit filename="Source\systypes.h" />
+		<Extensions>
+			<code_completion />
+			<debugger>
+				<target_debugging_settings target="SYSTEM">
+					<debug_interface description="" options="0" reg_filter="0" probe="" device="" speed="" bus_address="" serial="" defines="" scripts="" flash_size="" ram_size="" vcc_voltage="" verbose="139420592" unwind="19398656" rstType="96" use_jtag="false" disable_cache="false" enable_semi="false" close_eblink="false" gdb_reset="" gdb_reset_remote="reset" gdb_before_conn="" gdb_after_conn="" use_remote="false" ip_address="" ip_port="" path="" executable="" start_server="false" arguments="" flash_verify="false" flash_run="false" />
+				</target_debugging_settings>
+				<target_debugging_settings target="BOOTLOADER">
+					<debug_interface description="" options="0" reg_filter="0" probe="" device="" speed="" bus_address="" serial="" defines="" scripts="" flash_size="" ram_size="" vcc_voltage="" verbose="139420592" unwind="19398656" rstType="96" use_jtag="false" disable_cache="false" enable_semi="false" close_eblink="false" gdb_reset="" gdb_reset_remote="reset" gdb_before_conn="" gdb_after_conn="" use_remote="false" ip_address="" ip_port="" path="" executable="" start_server="false" arguments="" flash_verify="false" flash_run="false" />
+				</target_debugging_settings>
+			</debugger>
+			<envvars />
+			<DoxyBlocks>
+				<comment_style block="0" line="0" />
+				<doxyfile_project />
+				<doxyfile_build />
+				<doxyfile_warnings />
+				<doxyfile_output />
+				<doxyfile_dot />
+				<general />
+			</DoxyBlocks>
+		</Extensions>
+	</Project>
+</EmBitz_project_file>
