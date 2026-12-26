@@ -19,6 +19,8 @@
 #ifndef _MEMORY_H_
 #define _MEMORY_H_
 
+#include "systypes.h"   /* size_t, uint32_t, boolean — keep this header self-contained */
+
 /* Heap management — C linkage required so that the C++ operator new/delete
    layer and the HAL C code both resolve to the same TLSF-backed allocator. */
 #ifdef __cplusplus

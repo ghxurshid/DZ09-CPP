@@ -32,6 +32,19 @@
 					<Add option="-fno-threadsafe-statics" />
 					<Add symbol="TARGET_$(TARGET_NAME)" />
 				</Compiler>
+				<Cpp>
+					<Add option="-mthumb-interwork" />
+					<Add option="-std=gnu++14" />
+					<Add option="-fno-exceptions" />
+					<Add option="-fno-rtti" />
+					<Add option="-fno-use-cxa-atexit" />
+					<Add option="-fno-threadsafe-statics" />
+					<Add option="-fdata-sections" />
+					<Add option="-ffunction-sections" />
+					<Add option="-O0" />
+					<Add option="-g2" />
+					<Add option="-save-temps=obj" />
+				</Cpp>
 				<Linker>
 					<Add option="-Wl,--gc-sections" />
 				</Linker>
@@ -67,6 +80,19 @@
 					<Add option="-save-temps=obj" />
 					<Add symbol="TARGET_$(TARGET_NAME)" />
 				</Compiler>
+				<Cpp>
+					<Add option="-mthumb-interwork" />
+					<Add option="-std=gnu++14" />
+					<Add option="-fno-exceptions" />
+					<Add option="-fno-rtti" />
+					<Add option="-fno-use-cxa-atexit" />
+					<Add option="-fno-threadsafe-statics" />
+					<Add option="-fdata-sections" />
+					<Add option="-ffunction-sections" />
+					<Add option="-Os" />
+					<Add option="-g2" />
+					<Add option="-save-temps=obj" />
+				</Cpp>
 				<Linker>
 					<Add option="-Wl,--gc-sections" />
 				</Linker>
@@ -776,7 +802,10 @@
 			<Option compilerVar="CPP" />
 		</Unit>
 		<Unit filename="Source\System\utils.h" />
-		<Unit filename="Source\patterns.hpp" />
+		<Unit filename="Source\patterns.hpp">
+			<Option compile="0" />
+			<Option link="0" />
+		</Unit>
 		<Unit filename="Source\systemconfig.h" />
 		<Unit filename="Source\systypes.h" />
 		<Extensions>
